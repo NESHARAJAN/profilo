@@ -25,7 +25,7 @@ app.use(express.static(__dirname))
 
 // --- UPDATED SECTION ---
 // Create one main directory for all persistent data. This will be our mounted disk.
-const persistentDir = path.join(__dirname, 'persistent_storage');
+const persistentDir = '/var/data';
 
 // Put both the data and uploads directories inside the main persistent directory
 const dataDir = path.join(persistentDir, 'data');
