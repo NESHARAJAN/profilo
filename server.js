@@ -23,10 +23,20 @@ app.use(express.json({ limit: '10mb' }))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.static(__dirname))
 
-// Simple JSON file persistence
-const dataDir = path.join(__dirname, 'data')
-if(!fs.existsSync(dataDir)) fs.mkdirSync(dataDir)
-const dbFile = path.join(dataDir, 'db.json')
+// --- UPDATED SECTION ---
+// Create one main directory for all persistent data. This will be our mounted disk.
+const persistentDir = path.join(__dirname, 'persistent_storage');
+
+// Put both the data and uploads directories inside the main persistent directory
+const dataDir = path.join(persistentDir, 'data');
+const uploadsDir = path.join(persistentDir, 'uploads');
+
+// Ensure these directories exist
+if(!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+if(!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+
+const dbFile = path.join(dataDir, 'db.json');
+// --- END OF UPDATED SECTION ---
 
 const db = {
   users: new Map(), // email -> { id, email, name, passwordHash, createdAt, bio }
@@ -65,10 +75,6 @@ function saveDb(){
     }catch(e){ console.error('Failed to save db.json', e) }
   }, 100)
 }
-
-// Ensure uploads directory
-const uploadsDir = path.join(__dirname, 'uploads')
-if(!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir)
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -244,5 +250,3 @@ function flushAndExit(code=0){
 process.on('SIGINT', ()=> flushAndExit(0))
 process.on('SIGTERM', ()=> flushAndExit(0))
 process.on('beforeExit', ()=> { try { saveDb() } catch(_) {} })
-
-
