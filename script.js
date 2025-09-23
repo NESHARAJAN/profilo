@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
 
-    const API_BASE = '/api'
-    const TOKEN_KEY = 'profilo_jwt'
-    let authToken = localStorage.getItem(TOKEN_KEY) || null
-    let currentUser = null
+    const API_BASE = '/api'; // This is the only line that was changed
+    const TOKEN_KEY = 'profilo_jwt';
+    let authToken = localStorage.getItem(TOKEN_KEY) || null;
+    let currentUser = null;
 
     // --- FAKE DATA ---
     const mockDocuments = {
@@ -379,5 +379,3 @@ document.addEventListener('DOMContentLoaded', function() {
     
     switchPage('home');
 });
-
-
